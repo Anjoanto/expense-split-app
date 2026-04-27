@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense Split App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Expense Split App</h1>
+      <p class="muted">Micronaut + MySQL demo with groups, expenses, balances, settlements.</p>
+
+      <section class="card">
+        <h2>Auth</h2>
+        <div class="row">
+          <input id="name" placeholder="Name (register only)" />
+          <input id="email" placeholder="Email" />
+          <input id="password" placeholder="Password" type="password" />
+        </div>
+        <div class="row">
+          <button id="registerBtn">Register</button>
+          <button id="loginBtn">Login</button>
+          <span id="authInfo" class="muted"></span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Groups</h2>
+        <div class="row">
+          <input id="groupName" placeholder="Group name" />
+          <button id="createGroupBtn">Create Group</button>
+          <button id="loadGroupsBtn">Refresh Groups</button>
+        </div>
+        <ul id="groups"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Group Actions</h2>
+        <div class="row">
+          <input id="activeGroupId" placeholder="Active group id" type="number" />
+          <input id="memberEmail" placeholder="Member email to add" />
+          <button id="addMemberBtn">Add Member</button>
+        </div>
+        <hr />
+        <div class="row">
+          <input id="expenseTitle" placeholder="Expense title" />
+          <input id="expenseAmount" placeholder="Amount" type="number" step="0.01" />
+          <input id="paidBy" placeholder="Paid by user id (optional)" type="number" />
+          <button id="addExpenseBtn">Add Expense (equal split)</button>
+        </div>
+        <div class="row">
+          <input id="settleToUser" placeholder="Settle to user id" type="number" />
+          <input id="settleAmount" placeholder="Amount" type="number" step="0.01" />
+          <button id="settleBtn">Settle</button>
+        </div>
+        <div class="row">
+          <button id="loadExpensesBtn">Load Expenses</button>
+          <button id="loadBalancesBtn">Load Balances</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Output</h2>
+        <pre id="output"></pre>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
