@@ -14,6 +14,7 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <micronaut.version>4.4.3</micronaut.version>
     <mysql.version>8.4.0</mysql.version>
+    <micronaut.test.resources.version>2.10.1</micronaut.test.resources.version>
   </properties>
 
   <dependencyManagement>
@@ -46,7 +47,7 @@
       <artifactId>micronaut-jdbc-hikari</artifactId>
     </dependency>
     <dependency>
-      <groupId>mysql</groupId>
+      <groupId>com.mysql</groupId>
       <artifactId>mysql-connector-j</artifactId>
       <version>${mysql.version}</version>
       <scope>runtime</scope>
@@ -59,6 +60,11 @@
       <groupId>org.slf4j</groupId>
       <artifactId>slf4j-simple</artifactId>
       <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.yaml</groupId>
+      <artifactId>snakeyaml</artifactId>
+      <version>2.2</version>
     </dependency>
   </dependencies>
 
@@ -83,9 +89,8 @@
         </configuration>
       </plugin>
       <plugin>
-        <groupId>io.micronaut.maven</groupId>
+        <groupId>io.micronaut.build</groupId>
         <artifactId>micronaut-maven-plugin</artifactId>
-        <version>${micronaut.version}</version>
         <configuration>
           <mainClass>com.anjo.expensesplit.Application</mainClass>
         </configuration>
